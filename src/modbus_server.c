@@ -6,13 +6,13 @@
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
-#include <sys/select.h>
+#include <sys/select.h>    //POSIX Select () for handling multiple sockets
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <modbus/modbus.h>
 #include "modbus_server.h"
 
-static volatile int keep_running = 1;
+static volatile int keep_running = 1; //controls the main server loop,set 0 to sigint
 
 void handle_sigint(int sig) {
     (void)sig;
@@ -123,7 +123,7 @@ int run_modbus_server(AppConfig *config, PumpSimulator *pump) {
                     log_event("INFO", "Node-RED / Modbus client connected");
                 }
             } else {
-                modbus_set_socket(ctx, s);
+                modbus_set_socket(ctx, s); //tells libmodbus which client socket s to read from and reply to
                 uint8_t query[MODBUS_TCP_MAX_ADU_LENGTH];
                 int rc = modbus_receive(ctx, query);
                 if (rc > 0) {
