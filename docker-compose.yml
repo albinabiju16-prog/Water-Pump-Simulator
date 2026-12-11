@@ -1,0 +1,21 @@
+services:
+  pump-sim:
+    build: .
+    container_name: waterpump-sim
+    ports:
+      - "5020:5020"
+    restart: unless-stopped
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: waterpump-nodered
+    depends_on:
+      - pump-sim
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    restart: unless-stopped
+
+volumes:
+  nodered_data:
